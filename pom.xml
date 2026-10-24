@@ -157,7 +157,7 @@
           <configuration>
             <links>
               <link>https://commons.apache.org/proper/commons-io/javadocs/api-release/</link>
-              <link>https://junit.org/junit5/docs/current/api/</link>
+              <link>https://docs.junit.org/${version.junit}/api/</link>
               <link>https://ota4j-team.github.io/opentest4j/docs/current/api/</link>
               <link>https://logging.apache.org/log4j/2.x/log4j-api/apidocs/</link>
               <link>https://logging.apache.org/log4j/2.x/log4j-core/apidocs/</link>
