@@ -66,9 +66,9 @@
 
     <version.commons-io>2.22.0</version.commons-io>
     <version.io-functions>2.0</version.io-functions>
-    <version.junit-testkit>1.14.4</version.junit-testkit>
+    <version.junit-testkit>1.14.5</version.junit-testkit>
     <version.log4j>2.26.1</version.log4j>
-    <version.logback>1.6.5</version.logback>
+    <version.logback>1.6.10</version.logback>
     <version.pioneer>2.3.0</version.pioneer>
     <version.reload4j>1.2.27</version.reload4j>
   </properties>
