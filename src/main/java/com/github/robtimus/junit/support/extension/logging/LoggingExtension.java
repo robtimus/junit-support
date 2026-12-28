@@ -63,19 +63,21 @@ abstract class LoggingExtension<R extends AutoCloseableResource> implements Befo
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
-        for (Field field : ReflectionSupport.findFields(context.getRequiredTestClass(), fieldPredicate, HierarchyTraversalMode.TOP_DOWN)) {
-            configureLogging(field, context);
+        for (Object testInstance : context.getRequiredTestInstances().getAllInstances()) {
+            for (Field field : ReflectionSupport.findFields(testInstance.getClass(), fieldPredicate, HierarchyTraversalMode.TOP_DOWN)) {
+                configureLogging(field, testInstance, context);
+            }
         }
     }
 
     @SuppressWarnings("resource")
-    private void configureLogging(Field field, ExtensionContext context) throws ReflectiveOperationException {
-        Object logger = getLogger(field, context);
+    private void configureLogging(Field field, Object target, ExtensionContext context) throws ReflectiveOperationException {
+        Object logger = getLogger(field, target);
 
         context.getStore(NAMESPACE).getOrComputeIfAbsent(field, k -> newResource(logger, context), resourceType);
     }
 
-    private Object getLogger(Field field, ExtensionContext context) throws ReflectiveOperationException {
+    private Object getLogger(Field field, Object target) throws ReflectiveOperationException {
         // addReads is necessary to allow accessing the class using var handles
         getClass().getModule().addReads(field.getDeclaringClass().getModule());
 
@@ -84,7 +86,6 @@ abstract class LoggingExtension<R extends AutoCloseableResource> implements Befo
                     .findStaticVarHandle(field.getDeclaringClass(), field.getName(), field.getType())
                     .get();
         }
-        Object target = context.getRequiredTestInstance();
         return getLookup(field, target)
                 .findVarHandle(field.getDeclaringClass(), field.getName(), field.getType())
                 .get(target);

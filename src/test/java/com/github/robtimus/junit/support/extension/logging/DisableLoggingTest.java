@@ -98,6 +98,25 @@ final class DisableLoggingTest {
             List<java.util.logging.LogRecord> rootRecords = JdkLoggingUtils.getRootTestHandler().getRecords();
             assertEquals(0, rootRecords.size());
         }
+
+        @Test
+        @DisplayName("with nesting")
+        void testWithNesting() {
+            EngineExecutionResults results = runTests(DisableLoggingTest.WithNesting.class);
+
+            assertEquals(3, results.testEvents().succeeded().count());
+            assertEquals(1, results.testEvents().failed().count());
+
+            Throwable throwable = getSingleTestFailure(results);
+            assertEquals(AssertionFailedError.class, throwable.getClass());
+            assertEquals("expected: <false> but was: <true>", throwable.getMessage());
+
+            List<java.util.logging.LogRecord> records = JdkLoggingUtils.getTestHandler().getRecords();
+            assertEquals(0, records.size());
+
+            List<java.util.logging.LogRecord> rootRecords = JdkLoggingUtils.getRootTestHandler().getRecords();
+            assertEquals(0, rootRecords.size());
+        }
     }
 
     @Nested
@@ -131,6 +150,25 @@ final class DisableLoggingTest {
             EngineExecutionResults results = runTests(DisableLoggingTest.LogsAndFailures.WithFailures.class);
 
             assertEquals(1, results.testEvents().succeeded().count());
+            assertEquals(1, results.testEvents().failed().count());
+
+            Throwable throwable = getSingleTestFailure(results);
+            assertEquals(AssertionFailedError.class, throwable.getClass());
+            assertEquals("expected: <false> but was: <true>", throwable.getMessage());
+
+            List<org.apache.logging.log4j.core.LogEvent> events = Log4jUtils.getTestAppender().getEvents();
+            assertEquals(0, events.size());
+
+            List<org.apache.logging.log4j.core.LogEvent> rootEvents = Log4jUtils.getRootTestAppender().getEvents();
+            assertEquals(0, rootEvents.size());
+        }
+
+        @Test
+        @DisplayName("with nesting")
+        void testWithNesting() {
+            EngineExecutionResults results = runTests(DisableLoggingTest.WithNesting.class);
+
+            assertEquals(3, results.testEvents().succeeded().count());
             assertEquals(1, results.testEvents().failed().count());
 
             Throwable throwable = getSingleTestFailure(results);
@@ -188,6 +226,25 @@ final class DisableLoggingTest {
             List<ch.qos.logback.classic.spi.ILoggingEvent> rootEvents = LogbackUtils.getRootTestAppender().getEvents();
             assertEquals(0, rootEvents.size());
         }
+
+        @Test
+        @DisplayName("with nesting")
+        void testWithNesting() {
+            EngineExecutionResults results = runTests(DisableLoggingTest.WithNesting.class);
+
+            assertEquals(3, results.testEvents().succeeded().count());
+            assertEquals(1, results.testEvents().failed().count());
+
+            Throwable throwable = getSingleTestFailure(results);
+            assertEquals(AssertionFailedError.class, throwable.getClass());
+            assertEquals("expected: <false> but was: <true>", throwable.getMessage());
+
+            List<ch.qos.logback.classic.spi.ILoggingEvent> events = LogbackUtils.getTestAppender().getEvents();
+            assertEquals(0, events.size());
+
+            List<ch.qos.logback.classic.spi.ILoggingEvent> rootEvents = LogbackUtils.getRootTestAppender().getEvents();
+            assertEquals(0, rootEvents.size());
+        }
     }
 
     @Nested
@@ -221,6 +278,25 @@ final class DisableLoggingTest {
             EngineExecutionResults results = runTests(DisableLoggingTest.LogsAndFailures.WithFailures.class);
 
             assertEquals(1, results.testEvents().succeeded().count());
+            assertEquals(1, results.testEvents().failed().count());
+
+            Throwable throwable = getSingleTestFailure(results);
+            assertEquals(AssertionFailedError.class, throwable.getClass());
+            assertEquals("expected: <false> but was: <true>", throwable.getMessage());
+
+            List<org.apache.log4j.spi.LoggingEvent> events = Reload4jUtils.getTestAppender().getEvents();
+            assertEquals(0, events.size());
+
+            List<org.apache.log4j.spi.LoggingEvent> rootEvents = Reload4jUtils.getRootTestAppender().getEvents();
+            assertEquals(0, rootEvents.size());
+        }
+
+        @Test
+        @DisplayName("with nesting")
+        void testWithNesting() {
+            EngineExecutionResults results = runTests(DisableLoggingTest.WithNesting.class);
+
+            assertEquals(3, results.testEvents().succeeded().count());
             assertEquals(1, results.testEvents().failed().count());
 
             Throwable throwable = getSingleTestFailure(results);
@@ -332,6 +408,89 @@ final class DisableLoggingTest {
 
             @DisableLogging
             public final org.apache.log4j.Logger reload4jLogger = org.apache.log4j.Logger.getLogger(TestLogger.class);
+
+            @Test
+            void testSuccess() {
+                JDK_LOGGER.info("info");
+
+                LOG4J_LOGGER.info("info");
+
+                slf4jLogger.info("info");
+
+                reload4jLogger.info("info");
+
+                assertTrue(true);
+            }
+
+            @Test
+            void testFailure() {
+                JDK_LOGGER.fine("fine before failure");
+                JDK_LOGGER.info("info before failure");
+                JDK_LOGGER.severe("severe before failure");
+
+                LOG4J_LOGGER.debug("debug before failure");
+                LOG4J_LOGGER.info("info before failure");
+                LOG4J_LOGGER.error("error before failure");
+
+                slf4jLogger.debug("debug before failure");
+                slf4jLogger.info("info before failure");
+                slf4jLogger.error("error before failure");
+
+                reload4jLogger.debug("debug before failure");
+                reload4jLogger.info("info before failure");
+                reload4jLogger.error("error before failure");
+
+                assertFalse(true);
+            }
+        }
+    }
+
+    static final class WithNesting {
+
+        @DisableLogging
+        private static final java.util.logging.Logger JDK_LOGGER = java.util.logging.Logger.getLogger(TestLogger.class.getName());
+
+        @DisableLogging
+        public static final org.apache.logging.log4j.Logger LOG4J_LOGGER = org.apache.logging.log4j.LogManager.getLogger(TestLogger.class);
+
+        @DisableLogging
+        private final org.slf4j.Logger slf4jLogger = org.slf4j.LoggerFactory.getLogger(TestLogger.class);
+
+        @DisableLogging
+        public final org.apache.log4j.Logger reload4jLogger = org.apache.log4j.Logger.getLogger(TestLogger.class);
+
+        @Nested
+        class WithoutFailures {
+
+            @Test
+            void testSuccess1() {
+                JDK_LOGGER.info("info1");
+
+                LOG4J_LOGGER.info("info1");
+
+                slf4jLogger.info("info1");
+
+                reload4jLogger.info("info1");
+
+                assertTrue(true);
+            }
+
+            @Test
+            void testSuccess2() {
+                JDK_LOGGER.info("info2");
+
+                LOG4J_LOGGER.info("info2");
+
+                slf4jLogger.info("info2");
+
+                reload4jLogger.info("info2");
+
+                assertTrue(true);
+            }
+        }
+
+        @Nested
+        class WithFailures {
 
             @Test
             void testSuccess() {
