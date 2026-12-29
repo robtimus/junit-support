@@ -62,7 +62,7 @@ import org.opentest4j.AssertionFailedError;
 import com.github.robtimus.junit.support.extension.AutoCloseableResource;
 import com.github.robtimus.junit.support.extension.InjectionTarget;
 
-@SuppressWarnings("nls")
+@SuppressWarnings({ "nls", "squid:S9396"})
 final class TestResourceTest {
 
     @TestResource("lorem.txt")
@@ -204,6 +204,78 @@ final class TestResourceTest {
         void testAsStringBuilderWithCustomEOL() {
             assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringBuilderWithCustomEOL.toString());
         }
+
+        @Nested
+        @DisplayName("with nesting")
+        class WithNesting {
+
+            @Test
+            @DisplayName("as String")
+            void testAsString() {
+                assertEquals(new String(readResource("lorem.txt")), resourceAsString);
+            }
+
+            @Test
+            @DisplayName("as CharSequence")
+            void testAsCharSequence() {
+                assertEquals(StringBuilder.class, resourceAsCharSequence.getClass());
+                assertEquals(new String(readResource("lorem.txt")), resourceAsCharSequence.toString());
+            }
+
+            @Test
+            @DisplayName("as StringBuilder")
+            void testAsStringBuilder() {
+                assertEquals(new String(readResource("lorem.txt")), resourceAsStringBuilder.toString());
+            }
+
+            @Test
+            @DisplayName("as bytes")
+            void testAsBytes() {
+                assertArrayEquals(readResource("lorem.txt"), resourceAsBytes);
+            }
+
+            @Test
+            @DisplayName("as lines")
+            void testAsLines() {
+                List<String> expected = Arrays.asList("key1=value1", "key2=value2");
+                assertEquals(expected, resourceAsLines);
+            }
+
+            @Test
+            @DisplayName("as lines array")
+            void testAsLinesArray() {
+                String[] expected = { "key1=value1", "key2=value2" };
+                assertArrayEquals(expected, resourceAsLinesArray);
+            }
+
+            @Test
+            @DisplayName("as Properties")
+            void testAsProperties() {
+                Properties expected = new Properties();
+                expected.setProperty("key1", "value1");
+                expected.setProperty("key2", "value2");
+                assertEquals(expected, resourceAsProperties);
+            }
+
+            @Test
+            @DisplayName("as String with custom EOL")
+            void testAsStringWithCustomEOL() {
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringWithCustomEOL);
+            }
+
+            @Test
+            @DisplayName("as CharSequence custom EOL")
+            void testAsCharSequenceWithCustomEOL() {
+                assertEquals(String.class, resourceAsCharSequenceWithCustomEOL.getClass());
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsCharSequenceWithCustomEOL.toString());
+            }
+
+            @Test
+            @DisplayName("as StringBuilder custom EOL")
+            void testAsStringBuilderWithCustomEOL() {
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringBuilderWithCustomEOL.toString());
+            }
+        }
     }
 
     @Nested
@@ -302,6 +374,78 @@ final class TestResourceTest {
         @DisplayName("as StringBuilder custom EOL")
         void testAsStringBuilderWithCustomEOL() {
             assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringBuilderWithCustomEOL.toString());
+        }
+
+        @Nested
+        @DisplayName("with nesting")
+        class WithNesting {
+
+            @Test
+            @DisplayName("as String")
+            void testAsString() {
+                assertEquals(new String(readResource("lorem.txt")), resourceAsString);
+            }
+
+            @Test
+            @DisplayName("as CharSequence")
+            void testAsCharSequence() {
+                assertEquals(StringBuilder.class, resourceAsCharSequence.getClass());
+                assertEquals(new String(readResource("lorem.txt")), resourceAsCharSequence.toString());
+            }
+
+            @Test
+            @DisplayName("as StringBuilder")
+            void testAsStringBuilder() {
+                assertEquals(new String(readResource("lorem.txt")), resourceAsStringBuilder.toString());
+            }
+
+            @Test
+            @DisplayName("as bytes")
+            void testAsBytes() {
+                assertArrayEquals(readResource("lorem.txt"), resourceAsBytes);
+            }
+
+            @Test
+            @DisplayName("as lines")
+            void testAsLines() {
+                List<String> expected = Arrays.asList("key1=value1", "key2=value2");
+                assertEquals(expected, resourceAsLines);
+            }
+
+            @Test
+            @DisplayName("as lines array")
+            void testAsLinesArray() {
+                String[] expected = { "key1=value1", "key2=value2" };
+                assertArrayEquals(expected, resourceAsLinesArray);
+            }
+
+            @Test
+            @DisplayName("as Properties")
+            void testAsProperties() {
+                Properties expected = new Properties();
+                expected.setProperty("key1", "value1");
+                expected.setProperty("key2", "value2");
+                assertEquals(expected, resourceAsProperties);
+            }
+
+            @Test
+            @DisplayName("as String with custom EOL")
+            void testAsStringWithCustomEOL() {
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringWithCustomEOL);
+            }
+
+            @Test
+            @DisplayName("as CharSequence custom EOL")
+            void testAsCharSequenceWithCustomEOL() {
+                assertEquals(String.class, resourceAsCharSequenceWithCustomEOL.getClass());
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsCharSequenceWithCustomEOL.toString());
+            }
+
+            @Test
+            @DisplayName("as StringBuilder custom EOL")
+            void testAsStringBuilderWithCustomEOL() {
+                assertEquals(new String(readResource("test.properties")).replaceAll("[\r\n]", ""), resourceAsStringBuilderWithCustomEOL.toString());
+            }
         }
     }
 
@@ -678,7 +822,6 @@ final class TestResourceTest {
 
                 @Test
                 @DisplayName("CloseableResource")
-                @SuppressWarnings("deprecation")
                 void testCloseableResource() {
                     reset(closeableResource);
 
