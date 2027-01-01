@@ -46,6 +46,8 @@ public interface AutoCloseableResource extends AutoCloseable, CloseableResource 
      * @param <T> The type of the wrapped object.
      * @since 3.1
      */
+    // This class is not part of the AutoCloseableResource contract but a specific implementation
+    @SuppressWarnings("squid:S9398")
     final class Wrapper<T> implements AutoCloseableResource {
 
         private final T wrapped;

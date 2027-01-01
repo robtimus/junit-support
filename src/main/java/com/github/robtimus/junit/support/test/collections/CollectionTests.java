@@ -636,6 +636,8 @@ public interface CollectionTests<T> extends IterableTests<T> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class RemoveArgumentsProvider implements ArgumentsProvider {
 
         @Override
@@ -657,6 +659,8 @@ public interface CollectionTests<T> extends IterableTests<T> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class RemoveAllArgumentsProvider implements ArgumentsProvider {
 
         @Override
@@ -684,6 +688,8 @@ public interface CollectionTests<T> extends IterableTests<T> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class RetainAllArgumentsProvider implements ArgumentsProvider {
 
         @Override

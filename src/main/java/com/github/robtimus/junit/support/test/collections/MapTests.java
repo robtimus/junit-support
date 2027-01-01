@@ -3285,6 +3285,8 @@ public interface MapTests<K, V> {
 
         @Test
         @DisplayName("computeIfAbsent(Object, Function) with function returning null")
+        // This method tests comuteIfAbsent
+        @SuppressWarnings("squid:S6104")
         default void testComputeIfAbsentWithFunctionReturningNull() {
             Map<K, V> map = map();
 
@@ -3381,6 +3383,8 @@ public interface MapTests<K, V> {
 
         @Test
         @DisplayName("computeIfPresent(Object, BiFunction) with function returning null")
+        // This method tests comuteIfPresent
+        @SuppressWarnings("squid:S6104")
         default void testComputeIfPresentWithFunctionReturningNull() {
             Map<K, V> map = map();
 
@@ -3658,6 +3662,8 @@ public interface MapTests<K, V> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class RemoveArgumentsProvider implements ArgumentsProvider {
 
         @Override
@@ -3678,6 +3684,8 @@ public interface MapTests<K, V> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class EqualsArgumentsProvider implements ArgumentsProvider {
 
         @Override
@@ -3717,6 +3725,8 @@ public interface MapTests<K, V> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class RemoveExactValueArgumentsProvider implements ArgumentsProvider {
 
         @Override

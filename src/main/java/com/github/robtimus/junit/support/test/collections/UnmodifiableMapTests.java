@@ -1597,6 +1597,8 @@ public interface UnmodifiableMapTests<K, V> extends MapTests<K, V> {
 
         @Test
         @DisplayName("computeIfAbsent(Object, Function) with function returning null")
+        // This method tests comuteIfAbsent
+        @SuppressWarnings("squid:S6104")
         default void testComputeIfAbsentWithFunctionReturningNull() {
             Map<K, V> map = map();
 
@@ -1693,6 +1695,8 @@ public interface UnmodifiableMapTests<K, V> extends MapTests<K, V> {
 
         @Test
         @DisplayName("computeIfPresent(Object, BiFunction) with function returning null")
+        // This method tests comuteIfPresent
+        @SuppressWarnings("squid:S6104")
         default void testComputeIfPresentWithFunctionReturningNull() {
             Map<K, V> map = map();
 

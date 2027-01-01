@@ -1108,6 +1108,8 @@ public interface ListTests<T> extends CollectionTests<T> {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     final class EqualsArgumentsProvider implements ArgumentsProvider {
 
         @Override

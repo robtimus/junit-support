@@ -904,6 +904,8 @@ public interface WriterDelegateTests {
      *
      * @author Rob Spoor
      */
+    // This class actually is part of the contract, as it is used in default implementations
+    @SuppressWarnings("squid:S9398")
     class CharSequenceTransformationProvider implements ArgumentsProvider {
 
         @Override
